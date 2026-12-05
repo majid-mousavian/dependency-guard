@@ -1,0 +1,906 @@
+[
+  {
+    "name": "lodash",
+    "tier": "high"
+  },
+  {
+    "name": "express",
+    "tier": "high"
+  },
+  {
+    "name": "react",
+    "tier": "high"
+  },
+  {
+    "name": "react-dom",
+    "tier": "high"
+  },
+  {
+    "name": "vue",
+    "tier": "high"
+  },
+  {
+    "name": "angular",
+    "tier": "high"
+  },
+  {
+    "name": "axios",
+    "tier": "high"
+  },
+  {
+    "name": "moment",
+    "tier": "high"
+  },
+  {
+    "name": "dayjs",
+    "tier": "high"
+  },
+  {
+    "name": "chalk",
+    "tier": "high"
+  },
+  {
+    "name": "commander",
+    "tier": "high"
+  },
+  {
+    "name": "debug",
+    "tier": "high"
+  },
+  {
+    "name": "request",
+    "tier": "high"
+  },
+  {
+    "name": "underscore",
+    "tier": "high"
+  },
+  {
+    "name": "jquery",
+    "tier": "high"
+  },
+  {
+    "name": "bootstrap",
+    "tier": "high"
+  },
+  {
+    "name": "typescript",
+    "tier": "high"
+  },
+  {
+    "name": "webpack",
+    "tier": "high"
+  },
+  {
+    "name": "@babel/core",
+    "tier": "high"
+  },
+  {
+    "name": "eslint",
+    "tier": "high"
+  },
+  {
+    "name": "jest",
+    "tier": "high"
+  },
+  {
+    "name": "mocha",
+    "tier": "high"
+  },
+  {
+    "name": "chai",
+    "tier": "high"
+  },
+  {
+    "name": "gulp",
+    "tier": "high"
+  },
+  {
+    "name": "grunt",
+    "tier": "high"
+  },
+  {
+    "name": "npm",
+    "tier": "high"
+  },
+  {
+    "name": "yarn",
+    "tier": "high"
+  },
+  {
+    "name": "pnpm",
+    "tier": "high"
+  },
+  {
+    "name": "vite",
+    "tier": "high"
+  },
+  {
+    "name": "rollup",
+    "tier": "high"
+  },
+  {
+    "name": "parcel",
+    "tier": "high"
+  },
+  {
+    "name": "next",
+    "tier": "high"
+  },
+  {
+    "name": "nuxt",
+    "tier": "high"
+  },
+  {
+    "name": "svelte",
+    "tier": "high"
+  },
+  {
+    "name": "redux",
+    "tier": "high"
+  },
+  {
+    "name": "mobx",
+    "tier": "high"
+  },
+  {
+    "name": "rxjs",
+    "tier": "high"
+  },
+  {
+    "name": "core-js",
+    "tier": "high"
+  },
+  {
+    "name": "tslib",
+    "tier": "high"
+  },
+  {
+    "name": "prop-types",
+    "tier": "high"
+  },
+  {
+    "name": "classnames",
+    "tier": "high"
+  },
+  {
+    "name": "styled-components",
+    "tier": "high"
+  },
+  {
+    "name": "@emotion/react",
+    "tier": "high"
+  },
+  {
+    "name": "@mui/material",
+    "tier": "high"
+  },
+  {
+    "name": "antd",
+    "tier": "high"
+  },
+  {
+    "name": "tailwindcss",
+    "tier": "high"
+  },
+  {
+    "name": "postcss",
+    "tier": "high"
+  },
+  {
+    "name": "sass",
+    "tier": "high"
+  },
+  {
+    "name": "less",
+    "tier": "high"
+  },
+  {
+    "name": "ts-node",
+    "tier": "high"
+  },
+  {
+    "name": "tsx",
+    "tier": "high"
+  },
+  {
+    "name": "nodemon",
+    "tier": "high"
+  },
+  {
+    "name": "concurrently",
+    "tier": "high"
+  },
+  {
+    "name": "cross-env",
+    "tier": "high"
+  },
+  {
+    "name": "rimraf",
+    "tier": "high"
+  },
+  {
+    "name": "fs-extra",
+    "tier": "high"
+  },
+  {
+    "name": "glob",
+    "tier": "high"
+  },
+  {
+    "name": "yargs",
+    "tier": "high"
+  },
+  {
+    "name": "minimist",
+    "tier": "high"
+  },
+  {
+    "name": "dotenv",
+    "tier": "high"
+  },
+  {
+    "name": "winston",
+    "tier": "high"
+  },
+  {
+    "name": "pino",
+    "tier": "high"
+  },
+  {
+    "name": "morgan",
+    "tier": "high"
+  },
+  {
+    "name": "helmet",
+    "tier": "high"
+  },
+  {
+    "name": "cors",
+    "tier": "high"
+  },
+  {
+    "name": "prettier",
+    "tier": "high"
+  },
+  {
+    "name": "terser",
+    "tier": "high"
+  },
+  {
+    "name": "puppeteer",
+    "tier": "high"
+  },
+  {
+    "name": "playwright",
+    "tier": "high"
+  },
+  {
+    "name": "cypress",
+    "tier": "high"
+  },
+  {
+    "name": "electron",
+    "tier": "high"
+  },
+  {
+    "name": "react-native",
+    "tier": "high"
+  },
+  {
+    "name": "pm2",
+    "tier": "high"
+  },
+  {
+    "name": "nodemailer",
+    "tier": "high"
+  },
+  {
+    "name": "socket.io",
+    "tier": "high"
+  },
+  {
+    "name": "ws",
+    "tier": "high"
+  },
+  {
+    "name": "redis",
+    "tier": "high"
+  },
+  {
+    "name": "mongoose",
+    "tier": "high"
+  },
+  {
+    "name": "sequelize",
+    "tier": "high"
+  },
+  {
+    "name": "typeorm",
+    "tier": "high"
+  },
+  {
+    "name": "prisma",
+    "tier": "high"
+  },
+  {
+    "name": "@prisma/client",
+    "tier": "high"
+  },
+  {
+    "name": "knex",
+    "tier": "high"
+  },
+  {
+    "name": "mysql2",
+    "tier": "high"
+  },
+  {
+    "name": "pg",
+    "tier": "high"
+  },
+  {
+    "name": "mongodb",
+    "tier": "high"
+  },
+  {
+    "name": "aws-sdk",
+    "tier": "high"
+  },
+  {
+    "name": "@aws-sdk/client-s3",
+    "tier": "high"
+  },
+  {
+    "name": "stripe",
+    "tier": "high"
+  },
+  {
+    "name": "twilio",
+    "tier": "high"
+  },
+  {
+    "name": "passport",
+    "tier": "high"
+  },
+  {
+    "name": "jsonwebtoken",
+    "tier": "high"
+  },
+  {
+    "name": "bcrypt",
+    "tier": "high"
+  },
+  {
+    "name": "uuid",
+    "tier": "high"
+  },
+  {
+    "name": "nanoid",
+    "tier": "high"
+  },
+  {
+    "name": "node-fetch",
+    "tier": "high"
+  },
+  {
+    "name": "got",
+    "tier": "high"
+  },
+  {
+    "name": "undici",
+    "tier": "high"
+  },
+  {
+    "name": "superagent",
+    "tier": "high"
+  },
+  {
+    "name": "multer",
+    "tier": "high"
+  },
+  {
+    "name": "adm-zip",
+    "tier": "high"
+  },
+  {
+    "name": "archiver",
+    "tier": "high"
+  },
+  {
+    "name": "tar",
+    "tier": "high"
+  },
+  {
+    "name": "sharp",
+    "tier": "high"
+  },
+  {
+    "name": "pdfkit",
+    "tier": "high"
+  },
+  {
+    "name": "exceljs",
+    "tier": "high"
+  },
+  {
+    "name": "xlsx",
+    "tier": "high"
+  },
+  {
+    "name": "d3",
+    "tier": "high"
+  },
+  {
+    "name": "three",
+    "tier": "high"
+  },
+  {
+    "name": "chart.js",
+    "tier": "high"
+  },
+  {
+    "name": "echarts",
+    "tier": "high"
+  },
+  {
+    "name": "mathjs",
+    "tier": "high"
+  },
+  {
+    "name": "date-fns",
+    "tier": "high"
+  },
+  {
+    "name": "luxon",
+    "tier": "high"
+  },
+  {
+    "name": "camelcase",
+    "tier": "medium"
+  },
+  {
+    "name": "ramda",
+    "tier": "high"
+  },
+  {
+    "name": "immer",
+    "tier": "high"
+  },
+  {
+    "name": "@reduxjs/toolkit",
+    "tier": "high"
+  },
+  {
+    "name": "zustand",
+    "tier": "high"
+  },
+  {
+    "name": "vue-router",
+    "tier": "high"
+  },
+  {
+    "name": "vuex",
+    "tier": "high"
+  },
+  {
+    "name": "pinia",
+    "tier": "high"
+  },
+  {
+    "name": "vuetify",
+    "tier": "high"
+  },
+  {
+    "name": "quasar",
+    "tier": "high"
+  },
+  {
+    "name": "element-plus",
+    "tier": "high"
+  },
+  {
+    "name": "@angular/core",
+    "tier": "high"
+  },
+  {
+    "name": "@nestjs/core",
+    "tier": "high"
+  },
+  {
+    "name": "@sentry/node",
+    "tier": "high"
+  },
+  {
+    "name": "@octokit/rest",
+    "tier": "medium"
+  },
+  {
+    "name": "@testing-library/react",
+    "tier": "high"
+  },
+  {
+    "name": "sinon",
+    "tier": "medium"
+  },
+  {
+    "name": "enzyme",
+    "tier": "medium"
+  },
+  {
+    "name": "nyc",
+    "tier": "medium"
+  },
+  {
+    "name": "istanbul",
+    "tier": "medium"
+  },
+  {
+    "name": "webpack-cli",
+    "tier": "medium"
+  },
+  {
+    "name": "webpack-dev-server",
+    "tier": "medium"
+  },
+  {
+    "name": "babel-loader",
+    "tier": "medium"
+  },
+  {
+    "name": "css-loader",
+    "tier": "medium"
+  },
+  {
+    "name": "file-loader",
+    "tier": "medium"
+  },
+  {
+    "name": "url-loader",
+    "tier": "medium"
+  },
+  {
+    "name": "style-loader",
+    "tier": "medium"
+  },
+  {
+    "name": "mini-css-extract-plugin",
+    "tier": "medium"
+  },
+  {
+    "name": "html-webpack-plugin",
+    "tier": "medium"
+  },
+  {
+    "name": "terser-webpack-plugin",
+    "tier": "medium"
+  },
+  {
+    "name": "eslint-plugin-react",
+    "tier": "medium"
+  },
+  {
+    "name": "eslint-plugin-vue",
+    "tier": "medium"
+  },
+  {
+    "name": "husky",
+    "tier": "medium"
+  },
+  {
+    "name": "lint-staged",
+    "tier": "medium"
+  },
+  {
+    "name": "semantic-release",
+    "tier": "medium"
+  },
+  {
+    "name": "commitizen",
+    "tier": "medium"
+  },
+  {
+    "name": "standard",
+    "tier": "medium"
+  },
+  {
+    "name": "jshint",
+    "tier": "medium"
+  },
+  {
+    "name": "through2",
+    "tier": "medium"
+  },
+  {
+    "name": "browserify",
+    "tier": "medium"
+  },
+  {
+    "name": "watchify",
+    "tier": "medium"
+  },
+  {
+    "name": "uglify-js",
+    "tier": "medium"
+  },
+  {
+    "name": "mkdirp",
+    "tier": "medium"
+  },
+  {
+    "name": "minimatch",
+    "tier": "medium"
+  },
+  {
+    "name": "mime-types",
+    "tier": "medium"
+  },
+  {
+    "name": "semver",
+    "tier": "high"
+  },
+  {
+    "name": "semver-diff",
+    "tier": "medium"
+  },
+  {
+    "name": "strip-ansi",
+    "tier": "medium"
+  },
+  {
+    "name": "ansi-styles",
+    "tier": "medium"
+  },
+  {
+    "name": "supports-color",
+    "tier": "medium"
+  },
+  {
+    "name": "color-convert",
+    "tier": "medium"
+  },
+  {
+    "name": "wrap-ansi",
+    "tier": "medium"
+  },
+  {
+    "name": "strip-json-comments",
+    "tier": "medium"
+  },
+  {
+    "name": "json5",
+    "tier": "medium"
+  },
+  {
+    "name": "jsonfile",
+    "tier": "medium"
+  },
+  {
+    "name": "yaml",
+    "tier": "high"
+  },
+  {
+    "name": "js-yaml",
+    "tier": "high"
+  },
+  {
+    "name": "ini",
+    "tier": "medium"
+  },
+  {
+    "name": "toml",
+    "tier": "medium"
+  },
+  {
+    "name": "config",
+    "tier": "medium"
+  },
+  {
+    "name": "rc",
+    "tier": "medium"
+  },
+  {
+    "name": "form-data",
+    "tier": "medium"
+  },
+  {
+    "name": "busboy",
+    "tier": "medium"
+  },
+  {
+    "name": "cookie-parser",
+    "tier": "medium"
+  },
+  {
+    "name": "body-parser",
+    "tier": "high"
+  },
+  {
+    "name": "compression",
+    "tier": "medium"
+  },
+  {
+    "name": "serve-static",
+    "tier": "medium"
+  },
+  {
+    "name": "send",
+    "tier": "medium"
+  },
+  {
+    "name": "finalhandler",
+    "tier": "medium"
+  },
+  {
+    "name": "mime",
+    "tier": "medium"
+  },
+  {
+    "name": "bytes",
+    "tier": "medium"
+  },
+  {
+    "name": "qs",
+    "tier": "high"
+  },
+  {
+    "name": "safe-buffer",
+    "tier": "medium"
+  },
+  {
+    "name": "string_decoder",
+    "tier": "medium"
+  },
+  {
+    "name": "inherits",
+    "tier": "medium"
+  },
+  {
+    "name": "path-to-regexp",
+    "tier": "medium"
+  },
+  {
+    "name": "parseurl",
+    "tier": "medium"
+  },
+  {
+    "name": "utils-merge",
+    "tier": "medium"
+  },
+  {
+    "name": "object-assign",
+    "tier": "medium"
+  },
+  {
+    "name": "kind-of",
+    "tier": "medium"
+  },
+  {
+    "name": "is-plain-object",
+    "tier": "medium"
+  },
+  {
+    "name": "extend",
+    "tier": "medium"
+  },
+  {
+    "name": "async",
+    "tier": "high"
+  },
+  {
+    "name": "bluebird",
+    "tier": "high"
+  },
+  {
+    "name": "promise",
+    "tier": "medium"
+  },
+  {
+    "name": "co",
+    "tier": "medium"
+  },
+  {
+    "name": "cheerio",
+    "tier": "medium"
+  },
+  {
+    "name": "jsdom",
+    "tier": "medium"
+  },
+  {
+    "name": "xmldom",
+    "tier": "medium"
+  },
+  {
+    "name": "xml2js",
+    "tier": "medium"
+  },
+  {
+    "name": "iconv-lite",
+    "tier": "medium"
+  },
+  {
+    "name": "encoding",
+    "tier": "medium"
+  },
+  {
+    "name": "sprintf-js",
+    "tier": "medium"
+  },
+  {
+    "name": "crypto-js",
+    "tier": "high"
+  },
+  {
+    "name": "md5",
+    "tier": "medium"
+  },
+  {
+    "name": "sha.js",
+    "tier": "medium"
+  },
+  {
+    "name": "serialize-javascript",
+    "tier": "medium"
+  },
+  {
+    "name": "extend-shallow",
+    "tier": "medium"
+  },
+  {
+    "name": "set-value",
+    "tier": "medium"
+  },
+  {
+    "name": "union-value",
+    "tier": "medium"
+  },
+  {
+    "name": "unset-value",
+    "tier": "medium"
+  },
+  {
+    "name": "has-value",
+    "tier": "medium"
+  },
+  {
+    "name": "snapdragon",
+    "tier": "medium"
+  },
+  {
+    "name": "source-map",
+    "tier": "high"
+  },
+  {
+    "name": "source-map-support",
+    "tier": "medium"
+  },
+  {
+    "name": "buffer-from",
+    "tier": "medium"
+  },
+  {
+    "name": "base64-js",
+    "tier": "medium"
+  },
+  {
+    "name": "ieee754",
+    "tier": "medium"
+  },
+  {
+    "name": "readable-stream",
+    "tier": "medium"
+  },
+  {
+    "name": "xtend",
+    "tier": "medium"
+  },
+  {
+    "name": "isarray",
+    "tier": "medium"
+  },
+  {
+    "name": "isobject",
+    "tier": "medium"
+  }
+]

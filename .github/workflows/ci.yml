@@ -1,0 +1,117 @@
+# Author: Majid Mousavian Nezhadsadeghi
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: Go formatting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: |
+          out="$(gofmt -l .)"
+          if [ -n "$out" ]; then
+            echo "These files are not formatted:"
+            echo "$out"
+            exit 1
+          fi
+
+  vet:
+    name: Go vet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+
+  test:
+    name: Unit and integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+
+  race:
+    name: Race detection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test -race ./...
+
+  fuzz:
+    name: Fuzz smoke test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - package: ./internal/npm/
+            target: FuzzParseManifest
+          - package: ./internal/npm/
+            target: FuzzParseLockfile
+          - package: ./internal/security/
+            target: FuzzExtractArchive
+          - package: ./internal/config/
+            target: FuzzParseConfig
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ${{ matrix.package }} -run '^$' -fuzz '^${{ matrix.target }}$' -fuzztime 30s
+
+  static:
+    name: Static analysis and vulnerability check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: staticcheck
+        run: |
+          go install honnef.co/go/tools/cmd/staticcheck@latest
+          staticcheck ./...
+      - name: govulncheck
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...
+
+  build:
+    name: Build and cross-compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build host binary
+        run: CGO_ENABLED=0 go build -trimpath -o depguard ./cmd/depguard
+      - name: Cross compile
+        run: |
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o dist/depguard_linux_amd64 ./cmd/depguard
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -o dist/depguard_linux_arm64 ./cmd/depguard
+      - name: Smoke test
+        run: ./depguard version && ./depguard help
+      - uses: actions/upload-artifact@v4
+        with:
+          name: depguard-binaries
+          path: dist/

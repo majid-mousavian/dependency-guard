@@ -1,0 +1,40 @@
+# Author: Majid Mousavian Nezhadsadeghi
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build artifacts
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          chmod +x scripts/build-deb.sh scripts/release.sh
+          ./scripts/release.sh "$VERSION"
+      - name: Verify artifacts
+        run: |
+          tar -tzf dist/depguard_*_linux_amd64.tar.gz
+          dpkg-deb --info dist/depguard_*_amd64.deb
+          cat dist/SHA256SUMS
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "Dependency Guard $VERSION" \
+            --notes-file CHANGELOG.md

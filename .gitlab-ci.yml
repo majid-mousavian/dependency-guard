@@ -1,0 +1,69 @@
+# Author: Majid Mousavian Nezhadsadeghi
+#
+# GitLab CI pipeline. Mirrors the checks in .github/workflows/ci.yml.
+# Tests use a stub npm, so no Node.js installation is required.
+
+image: golang:1.27
+
+stages:
+  - check
+  - build
+  - release
+
+format:
+  stage: check
+  script:
+    - |
+      out="$(gofmt -l .)"
+      if [ -n "$out" ]; then
+        echo "These files are not formatted:"
+        echo "$out"
+        exit 1
+      fi
+
+vet:
+  stage: check
+  script:
+    - go vet ./...
+
+test:
+  stage: check
+  script:
+    - go test ./...
+
+race:
+  stage: check
+  script:
+    - go test -race ./...
+
+build:
+  stage: build
+  variables:
+    CGO_ENABLED: "0"
+  script:
+    - mkdir -p dist
+    - GOOS=linux GOARCH=amd64 go build -trimpath -o dist/depguard_linux_amd64 ./cmd/depguard
+    - GOOS=linux GOARCH=arm64 go build -trimpath -o dist/depguard_linux_arm64 ./cmd/depguard
+    - go build -trimpath -o depguard ./cmd/depguard
+    - ./depguard version
+    - ./depguard help
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+# Runs only when a tag such as v1.0.0 is pushed. Produces the same files as the
+# GitHub release workflow: tar.gz archives, .deb packages and SHA256SUMS.
+# Download them from the job's artifacts.
+release-artifacts:
+  stage: release
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v[0-9]/
+  script:
+    - chmod +x scripts/build-deb.sh scripts/release.sh
+    - ./scripts/release.sh "${CI_COMMIT_TAG#v}"
+    - cat dist/SHA256SUMS
+  artifacts:
+    paths:
+      - dist/
+    expire_in: never

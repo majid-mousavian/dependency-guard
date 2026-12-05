@@ -1,0 +1,19 @@
+Source: depguard
+Section: utils
+Priority: optional
+Maintainer: Majid Mousavian Nezhadsadeghi <majid.mousavian@protonmail.com>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 1.27)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: depguard
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Recommends: npm
+Description: local software supply chain security enforcement tool
+ Dependency Guard inspects npm packages before their installation scripts
+ run. It resolves the exact artifact, verifies its integrity, extracts it
+ with defensive limits, analyses the code and manifests without executing
+ them, and decides whether the installation may continue.
+ .
+ Offline by default, with optional registry access and JSON output for CI.

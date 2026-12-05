@@ -1,0 +1,138 @@
+.TH DEPGUARD 1 "2026-12-05" "depguard 1.0.0" "User Commands"
+.SH NAME
+depguard \- local software supply chain security enforcement tool
+.SH SYNOPSIS
+.B depguard
+.I command
+.RI [ options ]
+.SH DESCRIPTION
+.B depguard
+inspects npm packages before their installation scripts or build processes run.
+It resolves the exact artifact, verifies its integrity, extracts it with
+defensive limits, analyses manifests and code without executing them, scores the
+evidence with an explainable model, and then allows, warns or blocks the
+installation.
+.PP
+Offline operation is the default. No telemetry is collected and no data is sent
+to a vendor server.
+.SH COMMANDS
+.TP
+.B scan \fIpackage\fR
+Analyse a package without executing its code.
+.TP
+.B install \fIpackage\fR
+Analyse the package first, then run a controlled installation with lifecycle
+scripts disabled.
+.TP
+.B audit
+Audit the dependency tree described by the lockfile in the current directory.
+.TP
+.B explain \fIpackage\fR
+Re-assess a cached package and print the reasons for the decision.
+.TP
+.B version
+Print version, commit, build date and runtime information.
+.TP
+.B help
+Print the command overview.
+.SH OPTIONS
+.TP
+.B \-\-online
+Allow requests to the configured registry. Offline is the default.
+.TP
+.B \-\-strict
+Use the strict policy thresholds.
+.TP
+.B \-\-json
+Print machine readable JSON instead of text.
+.TP
+.B \-\-no\-color
+Disable coloured output.
+.TP
+.B \-\-config \fIfile\fR
+Load a JSON configuration file.
+.TP
+.B \-\-registry \fIurl\fR
+Override the npm registry URL.
+.TP
+.B \-\-timeout \fIseconds\fR
+Timeout for registry requests and npm commands.
+.TP
+.B \-\-path \fIdirectory\fR
+Project directory used by
+.BR audit .
+.TP
+.B \-\-allow\-scripts
+.B install
+only: run lifecycle scripts after review. Scripts still require an entry in the
+.I allowed_script_packages
+policy list.
+.TP
+.B \-\-dry\-run
+.B install
+only: analyse without installing.
+.SH EXIT STATUS
+.TP
+.B 0
+Success and the package is allowed.
+.TP
+.B 1
+Completed with warnings.
+.TP
+.B 2
+Blocked by policy.
+.TP
+.B 3
+Usage or runtime error.
+.TP
+.B 130
+Interrupted.
+.SH FILES
+.TP
+.I ~/.cache/depguard
+Local cache: registry metadata, verified artifacts, integrity observations and
+verified installations. honoured
+.I XDG_CACHE_HOME
+when set.
+.SH ENVIRONMENT
+.TP
+.B DEPGUARD_REGISTRY_TOKEN
+Optional bearer token for a private registry. It is sent only to the registry
+host and is never logged.
+.TP
+.B NO_COLOR
+Disables colour output when set and non-empty.
+.SH EXAMPLES
+.PP
+Scan a package using the registry:
+.PP
+.nf
+.RS
+depguard scan lodash \-\-online
+.RE
+.fi
+.PP
+Install an exact version with lifecycle scripts disabled:
+.PP
+.nf
+.RS
+depguard install lodash@4.17.21 \-\-online
+.RE
+.fi
+.PP
+Audit a project and produce JSON:
+.PP
+.nf
+.RS
+depguard audit \-\-path . \-\-json > audit.json
+.RE
+.fi
+.SH SECURITY
+Package contents are never executed during analysis. npm is always invoked with
+.BR \-\-ignore\-scripts .
+An integrity mismatch or a critical finding always blocks installation.
+.SH AUTHOR
+Majid Mousavian Nezhadsadeghi
+.SH "SEE ALSO"
+.BR npm (1),
+.BR sha256sum (1)

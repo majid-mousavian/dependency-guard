@@ -1,0 +1,11 @@
+# Author: Majid Mousavian Nezhadsadeghi
+/depguard
+/dist/
+/build/
+/coverage.out
+*.test
+*.out
+/debian/.debhelper/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/depguard/

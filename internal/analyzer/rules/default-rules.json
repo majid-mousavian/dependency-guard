@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "curl-pipe-shell",
+      "title": "Remote script piped into a shell",
+      "severity": "critical",
+      "scope": "both",
+      "pattern": "(?i)\\b(curl|wget)\\b[^\\n]{0,400}\\|\\s*(sudo\\s+)?(ba|z|da|k|c)?sh\\b",
+      "message": "Downloads a remote script and pipes it directly into a shell.",
+      "explanation": "A downloaded script is executed without integrity verification or review. Legitimate installers sometimes do this, but it is a classic supply-chain compromise technique and must be reviewed manually."
+    },
+    {
+      "id": "remote-exec-download",
+      "title": "Downloads an executable from a remote URL",
+      "severity": "high",
+      "scope": "both",
+      "pattern": "(?i)\\b(curl|wget)\\b[^\\n]{0,200}(https?://[^\\s\"']+\\.(sh|bin|exe|dll|deb|rpm))",
+      "message": "Fetches an executable artifact from a remote URL.",
+      "explanation": "Fetching binaries at install time bypasses package integrity checks. Verify the URL, the artifact hash and the publisher before allowing it."
+    },
+    {
+      "id": "eval-dynamic-code",
+      "title": "Dynamic code evaluation",
+      "severity": "high",
+      "scope": "both",
+      "pattern": "\\beval\\s*\\(|\\bnew\\s+Function\\s*\\(",
+      "message": "Uses eval or the Function constructor to execute generated code.",
+      "explanation": "Dynamic execution prevents static review of what the package actually runs. Many legitimate packages use eval; the surrounding code determines the risk."
+    },
+    {
+      "id": "base64-decode-exec",
+      "title": "Decodes and evaluates an encoded payload",
+      "severity": "critical",
+      "scope": "both",
+      "pattern": "(?i)(eval|Function)\\s*\\(\\s*(atob|unescape|decodeURIComponent|Buffer\\.from)\\s*\\(",
+      "message": "Evaluates a base64 or URI encoded payload.",
+      "explanation": "Encoding plus immediate evaluation is a strong obfuscation signal. The decoded payload is invisible to static review."
+    },
+    {
+      "id": "child-process-exec",
+      "title": "Spawns an operating system process",
+      "severity": "medium",
+      "scope": "both",
+      "pattern": "(?i)(?:^|[^\\w.])(exec|execSync|spawn|spawnSync|execFile|execFileSync)\\s*\\(",
+      "message": "Starts a child process.",
+      "explanation": "Child processes run outside the Node.js sandbox. In lifecycle scripts this deserves extra scrutiny because the command runs on every install."
+    },
+    {
+      "id": "powershell-usage",
+      "title": "PowerShell execution",
+      "severity": "high",
+      "scope": "both",
+      "pattern": "(?i)\\bpowershell(\\.exe)?\\b|\\biex\\b|Invoke-WebRequest|DownloadString|FromBase64String",
+      "message": "Invokes PowerShell or a PowerShell download primitive.",
+      "explanation": "PowerShell download and evaluation primitives are frequently used in obfuscated Windows payloads."
+    },
+    {
+      "id": "obfuscated-hex-literal",
+      "title": "Very long hexadecimal literal",
+      "severity": "medium",
+      "scope": "both",
+      "pattern": "[\"'][0-9a-fA-F]{200,}[\"']",
+      "message": "Contains an unusually long hexadecimal string literal.",
+      "explanation": "Long encoded blobs often hide payloads. Review what decodes the blob and where the result is used."
+    },
+    {
+      "id": "obfuscated-escapes",
+      "title": "Dense character escape sequences",
+      "severity": "medium",
+      "scope": "both",
+      "pattern": "(\\\\x[0-9a-fA-F]{2}){8,}|(\\\\u[0-9a-fA-F]{4}){8,}",
+      "message": "Uses long runs of hexadecimal or Unicode escape sequences.",
+      "explanation": "Dense escapes reduce readability and are commonly produced by obfuscators."
+    },
+    {
+      "id": "string-array-obfuscation",
+      "title": "Obfuscator string array",
+      "severity": "medium",
+      "scope": "both",
+      "pattern": "(?i)_0x[0-9a-f]{4,}\\s*=\\s*\\[|function\\s+_0x[0-9a-f]{4,}",
+      "message": "Matches the string-array layout produced by common JavaScript obfuscators.",
+      "explanation": "Obfuscation is not malicious by itself, but combined with install-time execution it hides the actual behavior."
+    },
+    {
+      "id": "env-to-network",
+      "title": "Environment variables sent to the network",
+      "severity": "high",
+      "scope": "both",
+      "pattern": "(?i)process\\.env[\\s\\S]{0,300}(https?://|net\\.connect|fetch\\s*\\(|axios|request\\s*\\()",
+      "message": "Reads environment variables close to a network call.",
+      "explanation": "Environment variables frequently contain credentials. Confirm that the code does not transmit them to a third party."
+    },
+    {
+      "id": "ssh-key-access",
+      "title": "SSH key material access",
+      "severity": "high",
+      "scope": "both",
+      "pattern": "(?i)\\.ssh/(id_rsa|id_ed25519|id_ecdsa|id_dsa|authorized_keys|known_hosts)",
+      "message": "References private SSH key paths.",
+      "explanation": "Reading private keys at install time is almost never required and is a common credential theft step."
+    },
+    {
+      "id": "sensitive-file-access",
+      "title": "Sensitive file access",
+      "severity": "medium",
+      "scope": "both",
+      "pattern": "(?i)(/etc/(passwd|shadow|sudoers)|\\.aws/credentials|\\.netrc|\\.npmrc|\\.docker/config\\.json|\\.gitconfig|\\.config/gh/hosts\\.yml)",
+      "message": "References credential or system files.",
+      "explanation": "Access to these files can expose registry tokens, cloud credentials or git identities."
+    },
+    {
+      "id": "obfuscator-tooling",
+      "title": "Obfuscator tooling reference",
+      "severity": "medium",
+      "scope": "both",
+      "pattern": "(?i)javascript-obfuscator|obfuscator\\.io|jsfuck|jjencode|aaencode",
+      "message": "References a JavaScript obfuscation tool.",
+      "explanation": "Obfuscation tooling in a package that runs code at install time is a strong review signal."
+    },
+    {
+      "id": "dynamic-require",
+      "title": "Computed module import",
+      "severity": "low",
+      "scope": "both",
+      "pattern": "\\brequire\\s*\\(\\s*[^\"'()\\s][^)]*\\)",
+      "message": "Calls require with a computed argument.",
+      "explanation": "Computed imports hide which module is loaded until runtime."
+    },
+    {
+      "id": "install-network",
+      "title": "Network access in an install script",
+      "severity": "medium",
+      "scope": "script",
+      "pattern": "https?://",
+      "message": "A lifecycle script contacts a remote URL.",
+      "explanation": "Install-time network access can download additional payloads that were never part of the package artifact."
+    },
+    {
+      "id": "install-shell",
+      "title": "Shell interpreter in an install script",
+      "severity": "high",
+      "scope": "script",
+      "pattern": "(?i)\\b(sh|bash|zsh|dash|cmd|powershell)\\b",
+      "message": "A lifecycle script invokes a shell interpreter.",
+      "explanation": "Shell interpreters interpret arbitrary commands and are a common way to hide behavior from static review."
+    },
+    {
+      "id": "crypto-miner",
+      "title": "Cryptocurrency mining indicators",
+      "severity": "high",
+      "scope": "both",
+      "pattern": "(?i)stratum\\+tcp|cryptonight|xmr\\.monero|coinhive",
+      "message": "References mining pool protocols or mining software.",
+      "explanation": "Mining code consumes CPU and is sometimes bundled into malicious packages."
+    },
+    {
+      "id": "destructive-command",
+      "title": "Destructive filesystem command",
+      "severity": "critical",
+      "scope": "both",
+      "pattern": "(?i)\\brm\\s+-[a-z]*r[a-z]*f[a-z]*\\s+(/|~|\\$HOME|\\$PWD)",
+      "message": "Runs a recursive forced delete against a system or home path.",
+      "explanation": "Recursive deletion of root or home directories destroys the host. This is never required during package installation."
+    },
+    {
+      "id": "base64-blob-decode",
+      "title": "Large base64 blob decoded at runtime",
+      "severity": "medium",
+      "scope": "both",
+      "pattern": "(?i)atob\\s*\\(\\s*[\"'][A-Za-z0-9+/=]{80,}",
+      "message": "Decodes a long inline base64 string.",
+      "explanation": "Inline encoded blobs hide their contents from review. Inspect the decoded output before trusting it."
+    },
+    {
+      "id": "system-permission-change",
+      "title": "Changes permissions on system paths",
+      "severity": "medium",
+      "scope": "both",
+      "pattern": "(?i)chmod\\s+[0-7]{3,4}\\s+/(etc|usr|bin|sbin|root)",
+      "message": "Changes permissions on a system directory.",
+      "explanation": "Install scripts rarely need to modify system permissions. Verify the intent."
+    },
+    {
+      "id": "persistence-mechanism",
+      "title": "Persistence mechanism",
+      "severity": "medium",
+      "scope": "both",
+      "pattern": "(?i)\\bcrontab\\b|/etc/cron\\.d|systemctl\\s+(enable|start)",
+      "message": "Modifies scheduled tasks or system services.",
+      "explanation": "Persistence is a post-exploitation technique and is unexpected in a package install."
+    }
+  ]
+}

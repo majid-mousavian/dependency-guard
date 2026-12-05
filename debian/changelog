@@ -1,0 +1,8 @@
+depguard (1.0.0-1) unstable; urgency=medium
+
+  * Initial release.
+  * npm installation gate with pre-install static analysis.
+  * Typosquat detection, integrity verification and risk scoring.
+  * Offline-first cache and JSON output for CI.
+
+ -- Majid Mousavian Nezhadsadeghi <majid.mousavian@protonmail.com>  Sat, 05 Dec 2026 01:00:00 +0000

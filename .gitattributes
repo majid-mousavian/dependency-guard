@@ -1,0 +1,9 @@
+# Author: Majid Mousavian Nezhadsadeghi
+* text=auto eol=lf
+*.go text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.1 text eol=lf
+*.bash text eol=lf

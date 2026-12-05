@@ -1,0 +1,24 @@
+#!/usr/bin/make -f
+# Author: Majid Mousavian Nezhadsadeghi
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -trimpath -ldflags "-s -w" -o build/depguard ./cmd/depguard
+
+override_dh_auto_install:
+	install -Dm0755 build/depguard debian/depguard/usr/bin/depguard
+	install -Dm0644 docs/depguard.1 debian/depguard/usr/share/man/man1/depguard.1
+	gzip -9n debian/depguard/usr/share/man/man1/depguard.1
+	install -Dm0644 completions/depguard.bash debian/depguard/usr/share/bash-completion/completions/depguard
+	install -Dm0644 README.md debian/depguard/usr/share/doc/depguard/README.md
+	install -Dm0644 LICENSE debian/depguard/usr/share/doc/depguard/LICENSE
+	install -Dm0644 CHANGELOG.md debian/depguard/usr/share/doc/depguard/CHANGELOG.md
+
+override_dh_auto_test:
+	go test ./...
+
+override_dh_auto_clean:
+	dh_auto_clean
+	rm -rf build
